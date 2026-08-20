@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>How a COLDCARD seed is made</title>
-  <meta name="description" content="A reading of COLDCARD firmware 5.6.1 / 1.5.1Q seed generation: RNG, secure elements, required human entropy, and the source Juan Galt asked to see." />
+  <meta name="description" content="A reading of COLDCARD firmware 5.6.1 / 1.5.1Q seed generation: RNG, secure elements, required human entropy, and the nine source files COLDCARD published." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
@@ -18,6 +18,7 @@
       <a href="#path">The path</a>
       <a href="#sources">Sources</a>
       <a href="#limits">Limits</a>
+      <a href="about.html">About</a>
     </nav>
   </header>
 
@@ -25,14 +26,11 @@
     <h1>How a COLDCARD seed is made</h1>
     <p>
       Key-pair generation is the load-bearing function of a wallet.
-      After the July 2026 seed-generation attack,
-      <a href="https://x.com/JuanSGalt/status/2090467330459332934">Juan Galt asked</a>
-      for a page that teaches the RNG logic <em>and</em> keeps the source links in one place
-      so a person — or an agent — can read the clone.
-      <a href="https://x.com/COLDCARDwallet/status/2090482288765157596">COLDCARD answered</a>
-      with the firmware path, file by file.
-      This page is that reading: pinned commits, not a live walk of whatever is on
-      <code>main</code> today, and not a claim that the silicon matches the git tree.
+      After the July 2026 seed-generation attack, this page walks COLDCARD seed
+      generation so a person — or an agent — can read the clone: boot mix, TRNG,
+      required human entropy, and the nine firmware files COLDCARD published.
+      Pinned commits, not a live walk of whatever is on <code>main</code> today,
+      and not a claim that the silicon matches the git tree.
     </p>
     <p>
       Firmware <strong>5.6.1</strong> (Mk4/Mk5) and <strong>1.5.1Q</strong> (Q) require
@@ -55,7 +53,7 @@
   <section class="limits" id="limits">
     <h2>What this page is not</h2>
     <ul>
-      <li>Not Coinkite’s product documentation. Their words are in the tweets and the <a href="https://blog.coinkite.com/coldcard-security-update-5.6.1-1.5.1q/">5.6.1 / 1.5.1Q post</a>.</li>
+      <li>Not Coinkite’s product documentation. Their words are in the <a href="https://blog.coinkite.com/coldcard-security-update-5.6.1-1.5.1q/">5.6.1 / 1.5.1Q post</a> and the tweets on <a href="about.html">About</a>.</li>
       <li>Not a pentest, not a reproduction of the 2021–2026 RNG failure, and not a guarantee that a unit in the field is running this commit.</li>
       <li>Not a FOSS endorsement. Coldcard firmware is source-available with a Commons Clause: you can read it; sale of a competing device from the source is carved out.</li>
       <li>The “Dice Rolls Only” menu is a separate path that <em>excludes</em> hardware entropy. Do not confuse it with the default mix.</li>
@@ -70,6 +68,7 @@
       and
       <a href="https://github.com/switck/libngu/tree/4d9af8424ac9183cb3cbb546978c4d05190231e9">switck/libngu@4d9af842</a>.
       Static HTML. Meant for free GitHub Pages.
+      <a href="about.html">About this page</a>.
     </p>
   </footer>
 </body>

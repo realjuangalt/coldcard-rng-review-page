@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — How a COLDCARD seed is made</title>
+  <meta name="description" content="Origin of this COLDCARD seed-path reading: Juan Galt’s original ask, and COLDCARD’s firmware walk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/page.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect fill='%23f3efe4' width='16' height='16'/><path fill='%23b44512' d='M2 13h12v1H2zm1-9h2v8H3zm4 3h2v5H7zm4-2h2v7h-2z'/></svg>" />
+</head>
+<body>
+  <header class="masthead">
+    <p class="brand"><a href="index.html">COLDCARD <span>seed path</span></a></p>
+    <nav>
+      <a href="index.html#path">The path</a>
+      <a href="index.html#sources">Sources</a>
+      <a href="index.html#limits">Limits</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>About this page</h1>
+    <p>
+      The <a href="index.html">main page</a> is a reading of how a COLDCARD seed is made.
+      This note is only the origin of that reading.
+    </p>
+    <p>
+      <a href="https://x.com/JuanSGalt/status/2090467330459332934">Juan Galt asked</a>
+      for a page that teaches the RNG logic <em>and</em> keeps the source links in one place
+      so a person — or an agent — can follow the clone.
+      <a href="https://x.com/COLDCARDwallet/status/2090482288765157596">COLDCARD answered</a>
+      with the firmware path, file by file. Those two posts are the credits; the seed path is the work.
+    </p>
+  </section>
+
+  <section class="about-body">
+    <section class="credits">
+      <blockquote class="tweet">
+        <p class="kicker">Original idea</p>
+        <p>Cool. I don't know how it can be done. But would love to see a link or page that showed the RNG and seed generation code logic. A page that on the one hand might teach users to try and follow the logic. But on the other hand, that has all the key links to the source code, for them to point their clankers at. Given that keypair generation is the most critical part of the software of a wallet, trust will need to be rebuilt across the industry now. And I suspect there is deep hunger for understanding how the sausage is made.</p>
+        <footer>
+          <a href="https://x.com/JuanSGalt/status/2090467330459332934">@JuanSGalt</a>
+          · 2026-08-20
+        </footer>
+      </blockquote>
+      <blockquote class="tweet">
+        <p class="kicker">COLDCARD implementation</p>
+        <p>COLDCARD’s seed path is layered and inspectable. At boot, firmware reads 32 bytes from SE1 and eight from SE2, hashes them, and reseeds libngu. For each seed the user must add one independent source: 65 timed key presses, 50 dice rolls, or 128 coin flips. Dice Rolls Only excludes all hardware sources.</p>
+        <footer>
+          <a href="https://x.com/COLDCARDwallet/status/2090482288765157596">@COLDCARDwallet</a>
+          · 2026-08-20
+        </footer>
+      </blockquote>
+    </section>
+  </section>
+
+  <footer class="site-footer">
+    <p>
+      Pinned to
+      <a href="https://github.com/Coldcard/firmware/tree/e33ef9228b023a1df43eb4b41bff768234b08e65">Coldcard/firmware@e33ef922</a>
+      and
+      <a href="https://github.com/switck/libngu/tree/4d9af8424ac9183cb3cbb546978c4d05190231e9">switck/libngu@4d9af842</a>.
+      Back to <a href="index.html">how a COLDCARD seed is made</a>.
+    </p>
+  </footer>
+</body>
+</html>

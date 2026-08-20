@@ -1,6 +1,6 @@
 # COLDCARD seed path
 
-A static reading of how a COLDCARD seed is made on firmware **5.6.1** (Mk4/Mk5) and **1.5.1Q** (Q). It exists because [Juan Galt asked](https://x.com/JuanSGalt/status/2090467330459332934) for a page that teaches the RNG logic **and** keeps the source links in one place, and [COLDCARD answered](https://x.com/COLDCARDwallet/status/2090482288765157596) with nine GitHub blobs.
+A static reading of how a COLDCARD seed is made on firmware **5.6.1** (Mk4/Mk5) and **1.5.1Q** (Q): RNG, secure elements, required human entropy, and the nine source files COLDCARD published. Origin of this reading — including [Juan Galt’s original ask](https://x.com/JuanSGalt/status/2090467330459332934) and [COLDCARD’s implementation post](https://x.com/COLDCARDwallet/status/2090482288765157596) — is on [about.html](about.html).
 
 This is **not** Libre Census / libre-index. It is not Coinkite’s product docs. Pinned commits, not `main`.
 

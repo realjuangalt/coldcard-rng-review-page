@@ -73,7 +73,7 @@ test("Hash_DRBG starts with 128 bytes of STM32 TRNG", () => {
   assert.ok(DRBG.failClosed.includes("stalled"));
 });
 
-test("steps cover Juan’s ask: teach the path and link every tweeted file", () => {
+test("steps cover the published path and link every tweeted file", () => {
   const ids = STEPS.map((s) => s.id);
   assert.deepEqual(ids, [
     "boot",

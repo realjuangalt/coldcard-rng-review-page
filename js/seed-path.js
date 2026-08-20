@@ -1,7 +1,6 @@
 /**
  * COLDCARD seed-generation path, pinned to the commits COLDCARD linked
- * when answering Juan Galt’s request for a page that teaches the RNG
- * logic and points a reader (or an agent) at the source.
+ * in their how-it-works post. Origin of this reading is on about.html.
  *
  * This is a reading of public firmware, not a Coinkite product page
  * and not a claim that hardware matches the clone.

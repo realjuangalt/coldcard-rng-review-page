@@ -21,11 +21,6 @@ if (root) {
 
 function render(el) {
   el.innerHTML = `
-    <section class="credits">
-      ${tweetCard(TWEETS.idea, "The ask")}
-      ${tweetCard(TWEETS.how, "The path")}
-    </section>
-
     <section class="flow-wrap" id="path">
       <div class="section-head">
         <h2>The seed path</h2>
@@ -47,9 +42,10 @@ function render(el) {
       <div class="section-head">
         <h2>Source for a human or an agent</h2>
         <p>
-          Juan wanted the links in one place so you can follow them — or paste them into a model.
-          These nine blobs are exactly the ones in
-          <a href="${escape(TWEETS.how.url)}">COLDCARD’s reply</a>.
+          Nine firmware blobs, in the order COLDCARD listed them.
+          Follow a file — or paste the pack into a model.
+          These are exactly the ones in
+          <a href="${escape(TWEETS.how.url)}">COLDCARD’s how-it-works post</a>.
         </p>
       </div>
       <p class="pack-actions">
@@ -69,17 +65,6 @@ function render(el) {
     </section>
   `;
   paintDetail(el, STEPS[0].id);
-}
-
-function tweetCard(t, kicker) {
-  return `<blockquote class="tweet">
-    <p class="kicker">${escape(kicker)}</p>
-    <p>${escape(t.text)}</p>
-    <footer>
-      <a href="${escape(t.url)}">@${escape(t.author)}</a>
-      · ${escape(t.date)}
-    </footer>
-  </blockquote>`;
 }
 
 function stepLayer(step, i) {
