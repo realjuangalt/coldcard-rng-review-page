@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How a COLDCARD seed is made</title>
+  <meta name="description" content="A reading of COLDCARD firmware 5.6.1 / 1.5.1Q seed generation: RNG, secure elements, required human entropy, and the source Juan Galt asked to see." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/page.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect fill='%23f3efe4' width='16' height='16'/><path fill='%23b44512' d='M2 13h12v1H2zm1-9h2v8H3zm4 3h2v5H7zm4-2h2v7h-2z'/></svg>" />
+</head>
+<body>
+  <header class="masthead">
+    <p class="brand">COLDCARD <span>seed path</span></p>
+    <nav>
+      <a href="#path">The path</a>
+      <a href="#sources">Sources</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>How a COLDCARD seed is made</h1>
+    <p>
+      Key-pair generation is the load-bearing function of a wallet.
+      After the July 2026 seed-generation attack,
+      <a href="https://x.com/JuanSGalt/status/2090467330459332934">Juan Galt asked</a>
+      for a page that teaches the RNG logic <em>and</em> keeps the source links in one place
+      so a person — or an agent — can read the clone.
+      <a href="https://x.com/COLDCARDwallet/status/2090482288765157596">COLDCARD answered</a>
+      with the firmware path, file by file.
+      This page is that reading: pinned commits, not a live walk of whatever is on
+      <code>main</code> today, and not a claim that the silicon matches the git tree.
+    </p>
+    <p>
+      Firmware <strong>5.6.1</strong> (Mk4/Mk5) and <strong>1.5.1Q</strong> (Q) require
+      one human entropy source on every new seed, mixed with STM32 TRNG, SE1, and SE2.
+      Updating a device does not repair a seed generated on affected firmware.
+      <a href="https://blog.coinkite.com/coldcard-security-update-5.6.1-1.5.1q/">Coinkite’s advisory</a>.
+    </p>
+    <p class="formula">
+      <span class="kicker">The mix</span>
+      <code>sha256d( DOMAIN_SEED + purpose + method + base_seed + extra_entropy )</code>
+      Every new seed needs one human source: 65 mash presses (timing gaps), 50 dice, or 128 coin flips.
+      Dice Rolls Only is a separate menu that skips hardware.
+    </p>
+  </section>
+
+  <main id="report">
+    <noscript><p>This page needs JavaScript only to paint the nine firmware layers. The mix and the source links are in the copy above and in <code>js/seed-path.js</code>.</p></noscript>
+  </main>
+
+  <section class="limits" id="limits">
+    <h2>What this page is not</h2>
+    <ul>
+      <li>Not Coinkite’s product documentation. Their words are in the tweets and the <a href="https://blog.coinkite.com/coldcard-security-update-5.6.1-1.5.1q/">5.6.1 / 1.5.1Q post</a>.</li>
+      <li>Not a pentest, not a reproduction of the 2021–2026 RNG failure, and not a guarantee that a unit in the field is running this commit.</li>
+      <li>Not a FOSS endorsement. Coldcard firmware is source-available with a Commons Clause: you can read it; sale of a competing device from the source is carved out.</li>
+      <li>The “Dice Rolls Only” menu is a separate path that <em>excludes</em> hardware entropy. Do not confuse it with the default mix.</li>
+    </ul>
+  </section>
+
+  <script type="module" src="js/page.js"></script>
+  <footer class="site-footer">
+    <p>
+      Pinned to
+      <a href="https://github.com/Coldcard/firmware/tree/e33ef9228b023a1df43eb4b41bff768234b08e65">Coldcard/firmware@e33ef922</a>
+      and
+      <a href="https://github.com/switck/libngu/tree/4d9af8424ac9183cb3cbb546978c4d05190231e9">switck/libngu@4d9af842</a>.
+      Static HTML. Meant for free GitHub Pages.
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "coldcard-rng-review",
+  "private": true,
+  "type": "module",
+  "description": "Static reading of COLDCARD firmware seed/RNG generation, pinned to the commits COLDCARD linked.",
+  "license": "MIT",
+  "scripts": {
+    "serve": "python3 -m http.server 4174",
+    "test": "deno test --allow-read js/*.test.mjs"
+  }
+}
